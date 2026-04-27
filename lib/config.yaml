@@ -1,0 +1,46 @@
+# Second Brain — Configuration
+
+# Durability settings (in days)
+durability:
+  ephemeral: 7
+  medium: 30
+  durable: 365
+
+# Extraction settings
+extraction:
+  max_facts_per_turn: 3
+  rate_limit_seconds: 300     # 5 min between extractions per agent
+  min_conversation_length: 50 # don't extract from tiny conversations
+  model: ollama/glm-5.1:cloud # model for extraction calls
+
+# Recall settings
+recall:
+  max_memories: 5             # top N memories to inject
+  max_chars: 900              # character budget for context
+  relevance_weight: 0.4
+  importance_weight: 0.3
+  recency_weight: 0.2
+  frequency_weight: 0.1
+
+# Consolidation settings
+consolidation:
+  frequency: daily             # daily, hourly
+  model: ollama/glm-5.1:cloud
+  keep_daily: 7
+  keep_weekly: 4
+  keep_monthly: 12
+
+# Pruning settings
+pruning:
+  ephemeral_max_age_days: 7
+  medium_max_unaccessed_days: 30
+  durable_low_confidence_days: 120
+  min_confidence_threshold: 0.1
+  protect_importance_above: 0.8  # never prune these
+  confidence_decay_rate: 0.1     # per month for unaccessed
+
+# Cross-agent settings
+sharing:
+  enabled: true
+  # All agents can read memories from other agents
+  # but extraction is per-agent
